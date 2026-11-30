@@ -1,0 +1,97 @@
+import math
+
+
+def get_number(prompt):
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+
+def calculator():
+    operations = """
+    === ADVANCED PYTHON CALCULATOR ===
+    1. Addition (+)          7. Square Root (√x)
+    2. Subtraction (-)       8. Logarithm (log10)
+    3. Multiplication (*)    9. Natural Log (ln)
+    4. Division (/)         10. Sine (sin)
+    5. Power (x^y)          11. Cosine (cos)
+    6. Modulus (%)          12. Tangent (tan)
+                            13. Factorial (x!)
+    0. Exit
+    ==================================
+    """
+    print(operations)
+
+    while True:
+        choice = input("\nSelect an operation (0-13): ").strip()
+
+        if choice == "0":
+            print("Exiting calculator. Goodbye!")
+            break
+
+        # Two-number operations
+        if choice in ("1", "2", "3", "4", "5", "6"):
+            num1 = get_number("Enter first number: ")
+            num2 = get_number("Enter second number: ")
+
+            if choice == "1":
+                print(f"Result: {num1} + {num2} = {num1 + num2}")
+            elif choice == "2":
+                print(f"Result: {num1} - {num2} = {num1 - num2}")
+            elif choice == "3":
+                print(f"Result: {num1} * {num2} = {num1 * num2}")
+            elif choice == "4":
+                if num2 == 0:
+                    print("Error: Cannot divide by zero.")
+                else:
+                    print(f"Result: {num1} / {num2} = {num1 / num2}")
+            elif choice == "5":
+                print(f"Result: {num1} ^ {num2} = {math.pow(num1, num2)}")
+            elif choice == "6":
+                if num2 == 0:
+                    print("Error: Cannot divide by zero.")
+                else:
+                    print(f"Result: {num1} % {num2} = {num1 % num2}")
+
+        # Single-number operations
+        elif choice in ("7", "8", "9", "10", "11", "12", "13"):
+            num = get_number("Enter number: ")
+
+            if choice == "7":
+                if num < 0:
+                    print("Error: Cannot calculate square root of a negative number.")
+                else:
+                    print(f"Result: √{num} = {math.sqrt(num)}")
+            elif choice == "8":
+                if num <= 0:
+                    print("Error: Logarithm is only defined for positive numbers.")
+                else:
+                    print(f"Result: log10({num}) = {math.log10(num)}")
+            elif choice == "9":
+                if num <= 0:
+                    print("Error: Natural log is only defined for positive numbers.")
+                else:
+                    print(f"Result: ln({num}) = {math.log(num)}")
+            elif choice in ("10", "11", "12"):
+                # Convert degrees to radians for standard trigonometric usage
+                rad = math.radians(num)
+                if choice == "10":
+                    print(f"Result: sin({num}°) = {round(math.sin(rad), 6)}")
+                elif choice == "11":
+                    print(f"Result: cos({num}°) = {round(math.cos(rad), 6)}")
+                elif choice == "12":
+                    print(f"Result: tan({num}°) = {round(math.tan(rad), 6)}")
+            elif choice == "13":
+                if num < 0 or not num.is_integer():
+                    print("Error: Factorial is only defined for non-negative integers.")
+                else:
+                    print(f"Result: {int(num)}! = {math.factorial(int(num))}")
+
+        else:
+            print("Invalid choice. Please select a number between 0 and 13.")
+
+
+if __name__ == "__main__":
+    calculator()
